@@ -1,0 +1,16 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Notifications/css/arcadia-notifications.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\arcadia-notifications.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-CWwfz7TLuce/zAT3vrZTzuUV6TaH6o7unYu\u002BcMBN\u002Bw4="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"4114"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022CWwfz7TLuce/zAT3vrZTzuUV6TaH6o7unYu\u002BcMBN\u002Bw4=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 00:53:15 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Notifications/css/arcadia-notifications.nwuir3kgu0.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\arcadia-notifications.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"nwuir3kgu0"},{"Name":"integrity","Value":"sha256-CWwfz7TLuce/zAT3vrZTzuUV6TaH6o7unYu\u002BcMBN\u002Bw4="},{"Name":"label","Value":"_content/Arcadia.Notifications/css/arcadia-notifications.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"4114"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022CWwfz7TLuce/zAT3vrZTzuUV6TaH6o7unYu\u002BcMBN\u002Bw4=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 00:53:15 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

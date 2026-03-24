@@ -1,0 +1,124 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/helix.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\helix.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-e\u002BodG4u5CsOtOdIMb/HTV4Cj/R3TXPvYse3U2tDdmDE="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1037"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022e\u002BodG4u5CsOtOdIMb/HTV4Cj/R3TXPvYse3U2tDdmDE=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/helix.h50r4m8rlc.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\helix.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"h50r4m8rlc"},{"Name":"integrity","Value":"sha256-e\u002BodG4u5CsOtOdIMb/HTV4Cj/R3TXPvYse3U2tDdmDE="},{"Name":"label","Value":"_content/Arcadia.Theme/css/helix.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1037"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022e\u002BodG4u5CsOtOdIMb/HTV4Cj/R3TXPvYse3U2tDdmDE=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/themes/dark.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\themes\dark.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-a/qPJIvQu\u002BQS3JO87mpOkOXqVpli9IsXMw8Cf5PbaiE="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2286"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022a/qPJIvQu\u002BQS3JO87mpOkOXqVpli9IsXMw8Cf5PbaiE=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/themes/dark.zu575nwou0.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\themes\dark.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"zu575nwou0"},{"Name":"integrity","Value":"sha256-a/qPJIvQu\u002BQS3JO87mpOkOXqVpli9IsXMw8Cf5PbaiE="},{"Name":"label","Value":"_content/Arcadia.Theme/css/themes/dark.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2286"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022a/qPJIvQu\u002BQS3JO87mpOkOXqVpli9IsXMw8Cf5PbaiE=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/themes/light.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\themes\light.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-e8v/\u002BqOrBufEB4FKAuQle94RcbjK\u002BXlnoGpqiXOWUbE="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2304"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022e8v/\u002BqOrBufEB4FKAuQle94RcbjK\u002BXlnoGpqiXOWUbE=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/themes/light.hpvcpsqbw6.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\themes\light.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"hpvcpsqbw6"},{"Name":"integrity","Value":"sha256-e8v/\u002BqOrBufEB4FKAuQle94RcbjK\u002BXlnoGpqiXOWUbE="},{"Name":"label","Value":"_content/Arcadia.Theme/css/themes/light.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2304"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022e8v/\u002BqOrBufEB4FKAuQle94RcbjK\u002BXlnoGpqiXOWUbE=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/breakpoints.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\breakpoints.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-1v2Rr8YjbyUfUbw/yL7dmKU7jQcF93nss9BRmayY7mU="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"665"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00221v2Rr8YjbyUfUbw/yL7dmKU7jQcF93nss9BRmayY7mU=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/breakpoints.eikc7dxdpu.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\breakpoints.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"eikc7dxdpu"},{"Name":"integrity","Value":"sha256-1v2Rr8YjbyUfUbw/yL7dmKU7jQcF93nss9BRmayY7mU="},{"Name":"label","Value":"_content/Arcadia.Theme/css/tokens/breakpoints.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"665"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00221v2Rr8YjbyUfUbw/yL7dmKU7jQcF93nss9BRmayY7mU=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/colors.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\colors.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-yXsmllEGb9XuDaNzEsjF294IzYnQXOWRdOdVu\u002Bjkkdc="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2108"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022yXsmllEGb9XuDaNzEsjF294IzYnQXOWRdOdVu\u002Bjkkdc=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/colors.jhcwpxubmj.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\colors.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"jhcwpxubmj"},{"Name":"integrity","Value":"sha256-yXsmllEGb9XuDaNzEsjF294IzYnQXOWRdOdVu\u002Bjkkdc="},{"Name":"label","Value":"_content/Arcadia.Theme/css/tokens/colors.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2108"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022yXsmllEGb9XuDaNzEsjF294IzYnQXOWRdOdVu\u002Bjkkdc=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/elevation.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\elevation.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-HI2FBmlToYlfaa5YcHUfMIjHSoXMtDK7QMaqFQFWIM0="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"996"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022HI2FBmlToYlfaa5YcHUfMIjHSoXMtDK7QMaqFQFWIM0=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/elevation.gvjy0ta3fi.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\elevation.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"gvjy0ta3fi"},{"Name":"integrity","Value":"sha256-HI2FBmlToYlfaa5YcHUfMIjHSoXMtDK7QMaqFQFWIM0="},{"Name":"label","Value":"_content/Arcadia.Theme/css/tokens/elevation.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"996"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022HI2FBmlToYlfaa5YcHUfMIjHSoXMtDK7QMaqFQFWIM0=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/motion.4tlbsq5dso.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\motion.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"4tlbsq5dso"},{"Name":"integrity","Value":"sha256-KBebgx1/GtttURWYP40OH\u002BfYsRMCqg\u002BSyrIqjlZsbRw="},{"Name":"label","Value":"_content/Arcadia.Theme/css/tokens/motion.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"996"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022KBebgx1/GtttURWYP40OH\u002BfYsRMCqg\u002BSyrIqjlZsbRw=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/motion.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\motion.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-KBebgx1/GtttURWYP40OH\u002BfYsRMCqg\u002BSyrIqjlZsbRw="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"996"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022KBebgx1/GtttURWYP40OH\u002BfYsRMCqg\u002BSyrIqjlZsbRw=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/spacing.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\spacing.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-pL3Vn/M32N7AMj4Ujx7XyFrPZm7XjjPAsiAZ3KhWL4k="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2975"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022pL3Vn/M32N7AMj4Ujx7XyFrPZm7XjjPAsiAZ3KhWL4k=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/spacing.g3ifdb0gtz.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\spacing.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"g3ifdb0gtz"},{"Name":"integrity","Value":"sha256-pL3Vn/M32N7AMj4Ujx7XyFrPZm7XjjPAsiAZ3KhWL4k="},{"Name":"label","Value":"_content/Arcadia.Theme/css/tokens/spacing.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2975"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022pL3Vn/M32N7AMj4Ujx7XyFrPZm7XjjPAsiAZ3KhWL4k=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/typography.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\typography.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-kN03OdZTA\u002BBgetiK6UO1LclP1Q8xHev35Ch3h4qF9Lo="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1250"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022kN03OdZTA\u002BBgetiK6UO1LclP1Q8xHev35Ch3h4qF9Lo=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/css/tokens/typography.wwf0tw5qqd.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\tokens\typography.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"wwf0tw5qqd"},{"Name":"integrity","Value":"sha256-kN03OdZTA\u002BBgetiK6UO1LclP1Q8xHev35Ch3h4qF9Lo="},{"Name":"label","Value":"_content/Arcadia.Theme/css/tokens/typography.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1250"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022kN03OdZTA\u002BBgetiK6UO1LclP1Q8xHev35Ch3h4qF9Lo=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/js/theme.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\theme.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-uTezI9Q22MjE7gqHJ4\u002B5Y3KaJxpA1BuIr4QtVJd\u002BQak="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1875"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022uTezI9Q22MjE7gqHJ4\u002B5Y3KaJxpA1BuIr4QtVJd\u002BQak=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/Arcadia.Theme/js/theme.vmlrqig1w0.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\theme.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"vmlrqig1w0"},{"Name":"integrity","Value":"sha256-uTezI9Q22MjE7gqHJ4\u002B5Y3KaJxpA1BuIr4QtVJd\u002BQak="},{"Name":"label","Value":"_content/Arcadia.Theme/js/theme.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1875"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022uTezI9Q22MjE7gqHJ4\u002B5Y3KaJxpA1BuIr4QtVJd\u002BQak=\u0022"},{"Name":"Last-Modified","Value":"Sun, 22 Mar 2026 12:28:59 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

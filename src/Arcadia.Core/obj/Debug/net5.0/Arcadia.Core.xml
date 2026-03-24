@@ -1,0 +1,566 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Arcadia.Core</name>
+    </assembly>
+    <members>
+        <member name="T:Arcadia.Core.Abstractions.IArcadiaTheme">
+            <summary>
+            Defines the contract for a Arcadia Controls theme provider.
+            Themes are expressed as CSS custom properties applied to a root element.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Abstractions.IArcadiaTheme.Name">
+            <summary>
+            Gets the unique name of the theme (e.g., "light", "dark", "corporate").
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Abstractions.IArcadiaTheme.Properties">
+            <summary>
+            Gets the CSS custom properties that define this theme.
+            Keys should include the -- prefix (e.g., "--arcadia-color-primary").
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Abstractions.IArcadiaTheme.GetProperty(System.String)">
+            <summary>
+            Gets a specific theme property value by name.
+            </summary>
+            <param name="propertyName">The CSS custom property name (e.g., "--arcadia-color-primary").</param>
+            <returns>The property value, or null if not defined.</returns>
+        </member>
+        <member name="T:Arcadia.Core.Abstractions.IHasClass">
+            <summary>
+            Interface for components that accept an additional CSS class parameter.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Abstractions.IHasClass.Class">
+            <summary>
+            Gets or sets additional CSS classes to apply to the component's root element.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Core.Abstractions.IHasDisabled">
+            <summary>
+            Interface for components that support a disabled state.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Abstractions.IHasDisabled.Disabled">
+            <summary>
+            Gets or sets whether the component is disabled.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Core.Abstractions.IHasStyle">
+            <summary>
+            Interface for components that accept an inline style parameter.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Abstractions.IHasStyle.Style">
+            <summary>
+            Gets or sets inline styles to apply to the component's root element.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Core.Accessibility.AriaHelper">
+            <summary>
+            Provides helper methods for constructing ARIA attributes used in accessible components.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.AriaHelper.Join(System.String[])">
+            <summary>
+            Builds an <c>aria-describedby</c> or <c>aria-labelledby</c> value
+            from one or more element IDs, filtering out null/empty entries.
+            </summary>
+            <param name="ids">The element IDs to combine.</param>
+            <returns>A space-separated string of IDs, or null if no valid IDs are provided.</returns>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.AriaHelper.Expanded(System.Boolean)">
+            <summary>
+            Returns the string value for <c>aria-expanded</c>.
+            </summary>
+            <param name="expanded">Whether the element is expanded.</param>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.AriaHelper.Selected(System.Boolean)">
+            <summary>
+            Returns the string value for <c>aria-selected</c>.
+            </summary>
+            <param name="selected">Whether the element is selected.</param>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.AriaHelper.Checked(System.Nullable{System.Boolean})">
+            <summary>
+            Returns the string value for <c>aria-checked</c>, including the "mixed" state.
+            </summary>
+            <param name="checked">True, false, or null for mixed/indeterminate.</param>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.AriaHelper.Hidden(System.Boolean)">
+            <summary>
+            Returns the string value for <c>aria-hidden</c>.
+            </summary>
+            <param name="hidden">Whether the element is hidden from assistive technology.</param>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.AriaHelper.Disabled(System.Boolean)">
+            <summary>
+            Returns the string value for <c>aria-disabled</c>.
+            </summary>
+            <param name="disabled">Whether the element is disabled.</param>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.AriaHelper.Current(System.String)">
+            <summary>
+            Returns the string value for <c>aria-current</c>.
+            </summary>
+            <param name="current">The type of current item (e.g., "page", "step", "date", "true").</param>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.AriaHelper.TrueOrNull(System.Boolean)">
+            <summary>
+            Returns "true" or null for boolean ARIA attributes where absence means false.
+            Useful for attributes like <c>aria-pressed</c>, <c>aria-required</c>.
+            </summary>
+            <param name="value">The boolean value.</param>
+        </member>
+        <member name="T:Arcadia.Core.Accessibility.FocusTrap">
+            <summary>
+            Traps keyboard focus within its child content. Used for modals, dialogs,
+            and other overlay components that require focus containment for accessibility.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Accessibility.FocusTrap.ChildContent">
+            <summary>
+            Gets or sets the child content to render inside the focus trap.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Accessibility.FocusTrap.Active">
+            <summary>
+            Gets or sets whether the focus trap is currently active.
+            When true, focus is constrained within the trap boundaries.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Accessibility.FocusTrap.AutoFocus">
+            <summary>
+            Gets or sets whether to automatically focus the first focusable element when activated.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.FocusTrap.OnAfterRenderAsync(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.FocusTrap.DisposeAsync">
+            <inheritdoc />
+        </member>
+        <member name="T:Arcadia.Core.Accessibility.KeyboardNavigation">
+            <summary>
+            Provides utilities for common keyboard navigation patterns used in
+            accessible composite widgets (menus, listboxes, tab lists, toolbars).
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.KeyboardNavigation.GetNextIndex(System.Int32,System.Int32,Arcadia.Core.Accessibility.NavigationDirection)">
+            <summary>
+            Computes the next index using roving tabindex navigation.
+            Wraps around at the boundaries.
+            </summary>
+            <param name="currentIndex">The currently focused item index.</param>
+            <param name="itemCount">The total number of navigable items.</param>
+            <param name="direction">The navigation direction.</param>
+            <returns>The new focused index after navigation.</returns>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.KeyboardNavigation.GetNextEnabledIndex(System.Int32,System.Int32,Arcadia.Core.Accessibility.NavigationDirection,System.Func{System.Int32,System.Boolean})">
+            <summary>
+            Computes the next index, skipping disabled items. Wraps around at the boundaries.
+            Returns the current index if all items are disabled.
+            </summary>
+            <param name="currentIndex">The currently focused item index.</param>
+            <param name="itemCount">The total number of navigable items.</param>
+            <param name="direction">The navigation direction.</param>
+            <param name="isDisabled">A function that returns true if the item at the given index is disabled.</param>
+            <returns>The new focused index, or the current index if no enabled item is found.</returns>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.KeyboardNavigation.GetTabIndex(System.Int32,System.Int32)">
+            <summary>
+            Returns the <c>tabindex</c> value for roving tabindex pattern.
+            The active item gets <c>0</c>, all others get <c>-1</c>.
+            </summary>
+            <param name="itemIndex">The index of the item.</param>
+            <param name="activeIndex">The index of the currently active (focused) item.</param>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.KeyboardNavigation.MapVerticalKey(System.String)">
+            <summary>
+            Maps a keyboard key string to a navigation direction for vertical layouts
+            (e.g., menus, listboxes). Returns null for unrecognized keys.
+            </summary>
+            <param name="key">The keyboard key value (e.g., "ArrowDown", "Home").</param>
+        </member>
+        <member name="M:Arcadia.Core.Accessibility.KeyboardNavigation.MapHorizontalKey(System.String)">
+            <summary>
+            Maps a keyboard key string to a navigation direction for horizontal layouts
+            (e.g., tab lists, toolbars). Returns null for unrecognized keys.
+            </summary>
+            <param name="key">The keyboard key value (e.g., "ArrowRight", "Home").</param>
+        </member>
+        <member name="T:Arcadia.Core.Accessibility.NavigationDirection">
+            <summary>
+            Represents the direction of keyboard navigation within a composite widget.
+            </summary>
+        </member>
+        <member name="F:Arcadia.Core.Accessibility.NavigationDirection.Next">
+            <summary>Move to the next item (down or right).</summary>
+        </member>
+        <member name="F:Arcadia.Core.Accessibility.NavigationDirection.Previous">
+            <summary>Move to the previous item (up or left).</summary>
+        </member>
+        <member name="F:Arcadia.Core.Accessibility.NavigationDirection.First">
+            <summary>Move to the first item.</summary>
+        </member>
+        <member name="F:Arcadia.Core.Accessibility.NavigationDirection.Last">
+            <summary>Move to the last item.</summary>
+        </member>
+        <member name="T:Arcadia.Core.Accessibility.LiveRegion">
+            <summary>
+            Renders an ARIA live region that announces dynamic content changes to screen readers.
+            The region is visually hidden by default but accessible to assistive technology.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Accessibility.LiveRegion.Message">
+            <summary>
+            Gets or sets the message to announce to screen readers.
+            Updating this value triggers a new announcement.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Accessibility.LiveRegion.Assertive">
+            <summary>
+            Gets or sets whether the announcement is assertive (interrupts current speech)
+            or polite (waits for current speech to finish). Defaults to false (polite).
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Accessibility.LiveRegion.VisuallyHidden">
+            <summary>
+            Gets or sets whether the live region is visually hidden.
+            Defaults to true. Set to false to make the region visible on screen.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Core.Base.ArcadiaComponentBase">
+            <summary>
+            Base class for all Arcadia Controls components. Provides common parameters for
+            CSS classes, inline styles, and arbitrary HTML attributes.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaComponentBase.Class">
+            <summary>
+            Gets or sets additional CSS classes to apply to the component's root element.
+            These are appended to the component's default classes, never replacing them.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaComponentBase.Style">
+            <summary>
+            Gets or sets inline styles to apply to the component's root element.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaComponentBase.AdditionalAttributes">
+            <summary>
+            Gets or sets a collection of additional attributes that will be applied
+            to the component's root element.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaComponentBase.ElementId">
+            <summary>
+            Gets the component's unique element ID for accessibility purposes.
+            Lazily generated on first access.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Core.Base.ArcadiaInputBase`1">
+            <summary>
+            Base class for Arcadia Controls form input components. Provides two-way binding support
+            with Value/ValueChanged/ValueExpression parameters following Blazor conventions.
+            </summary>
+            <typeparam name="TValue">The type of the input's value.</typeparam>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaInputBase`1.Value">
+            <summary>
+            Gets or sets the current value of the input.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaInputBase`1.ValueChanged">
+            <summary>
+            Gets or sets a callback that is invoked when the value changes.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaInputBase`1.ValueExpression">
+            <summary>
+            Gets or sets an expression that identifies the bound value,
+            used for validation and field identification.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaInputBase`1.Disabled">
+            <summary>
+            Gets or sets whether the input is disabled.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaInputBase`1.ReadOnly">
+            <summary>
+            Gets or sets whether the input is read-only.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaInputBase`1.CurrentValue">
+            <summary>
+            Gets the current value, converting null to default for value types.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Core.Base.ArcadiaInteropBase">
+            <summary>
+            Base class for Arcadia Controls components that require JavaScript interop.
+            Handles lazy module loading and guaranteed disposal via <see cref="T:System.IAsyncDisposable"/>.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaInteropBase.JSRuntime">
+            <summary>
+            Gets the injected JS runtime for interop calls.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaInteropBase.Module">
+            <summary>
+            Gets the lazily-loaded JS module reference.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaInteropBase.IsModuleLoaded">
+            <summary>
+            Gets whether the JS module has been loaded.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Base.ArcadiaInteropBase.ModulePath">
+            <summary>
+            Gets the path to the JavaScript module file (e.g., "./_content/Arcadia.Core/js/focusTrap.js").
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Base.ArcadiaInteropBase.OnAfterRenderAsync(System.Boolean)">
+            <summary>
+            Loads the JavaScript module on first render after the component is connected to the DOM.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Base.ArcadiaInteropBase.InvokeModuleVoidAsync(System.String,System.Object[])">
+            <summary>
+            Invokes a JavaScript function on the loaded module.
+            </summary>
+            <param name="identifier">The function name to invoke.</param>
+            <param name="args">Arguments to pass to the function.</param>
+        </member>
+        <member name="M:Arcadia.Core.Base.ArcadiaInteropBase.InvokeModuleAsync``1(System.String,System.Object[])">
+            <summary>
+            Invokes a JavaScript function on the loaded module and returns a result.
+            </summary>
+            <typeparam name="TResult">The return type.</typeparam>
+            <param name="identifier">The function name to invoke.</param>
+            <param name="args">Arguments to pass to the function.</param>
+        </member>
+        <member name="M:Arcadia.Core.Base.ArcadiaInteropBase.DisposeAsync">
+            <summary>
+            Disposes the JS module reference.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Base.ArcadiaInteropBase.DisposeAsyncCore">
+            <summary>
+            Override to perform additional async cleanup before the module is disposed.
+            Always call <c>await base.DisposeAsyncCore()</c> at the end.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Core.Licensing.LicenseTier">
+            <summary>
+            Represents the available license tiers for Arcadia Controls.
+            </summary>
+        </member>
+        <member name="F:Arcadia.Core.Licensing.LicenseTier.Community">
+            <summary>
+            Free community tier with limited features.
+            </summary>
+        </member>
+        <member name="F:Arcadia.Core.Licensing.LicenseTier.Pro">
+            <summary>
+            Professional tier with full component access.
+            </summary>
+        </member>
+        <member name="F:Arcadia.Core.Licensing.LicenseTier.Enterprise">
+            <summary>
+            Enterprise tier with premium support and extended features.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Core.Licensing.ArcadiaLicense">
+            <summary>
+            Provides license key validation and tier detection for Arcadia Controls.
+            Developers call <see cref="M:Arcadia.Core.Licensing.ArcadiaLicense.SetKey(System.String)"/> in their Program.cs to activate a license.
+            </summary>
+            <remarks>
+            <para>License key format: <c>ARC-XXXX-XXXX-XXXX</c> where each group is 4 alphanumeric characters.</para>
+            <para>Keys starting with <c>ARC-P</c> activate the <see cref="F:Arcadia.Core.Licensing.LicenseTier.Pro"/> tier.</para>
+            <para>Keys starting with <c>ARC-E</c> activate the <see cref="F:Arcadia.Core.Licensing.LicenseTier.Enterprise"/> tier.</para>
+            <para>No key or an invalid key defaults to <see cref="F:Arcadia.Core.Licensing.LicenseTier.Community"/>.</para>
+            </remarks>
+        </member>
+        <member name="P:Arcadia.Core.Licensing.ArcadiaLicense.IsProLicensed">
+            <summary>
+            Gets a value indicating whether a valid Pro or Enterprise license key has been set.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Core.Licensing.ArcadiaLicense.IsCommunity">
+            <summary>
+            Gets a value indicating whether the library is running in Community mode.
+            Returns <c>true</c> when no key has been set or the key is invalid.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Licensing.ArcadiaLicense.SetKey(System.String)">
+            <summary>
+            Sets and validates a license key for the Arcadia Controls library.
+            Call this once during application startup (e.g., in Program.cs).
+            </summary>
+            <param name="licenseKey">
+            The license key in the format <c>ARC-XXXX-XXXX-XXXX</c>.
+            Pass <c>null</c> or empty to revert to Community mode.
+            </param>
+            <example>
+            <code>
+            ArcadiaLicense.SetKey("ARC-P1A2-B3C4-K7M2");
+            </code>
+            </example>
+        </member>
+        <member name="M:Arcadia.Core.Licensing.ArcadiaLicense.GetTier">
+            <summary>
+            Returns the current license tier based on the configured key.
+            </summary>
+            <returns>
+            The <see cref="T:Arcadia.Core.Licensing.LicenseTier"/> determined by the current license key.
+            Returns <see cref="F:Arcadia.Core.Licensing.LicenseTier.Community"/> when no valid key is set.
+            </returns>
+        </member>
+        <member name="M:Arcadia.Core.Licensing.ArcadiaLicense.Reset">
+            <summary>
+            Resets the license state to defaults. Intended for testing only.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Licensing.ArcadiaLicense.ValidateKey(System.String)">
+            <summary>
+            Validates the license key by checking its format and verifying the
+            checksum group (4th segment) against the first three groups.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Licensing.ArcadiaLicense.ComputeChecksum(System.String)">
+            <summary>
+            Computes a 4-character alphanumeric checksum from the payload string.
+            Uses a simple hash to produce a deterministic verification group.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Licensing.ArcadiaLicense.DetermineTier(System.String)">
+            <summary>
+            Determines the license tier from the key prefix.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Core.Utilities.CssBuilder">
+            <summary>
+            Fluent builder for constructing CSS class strings.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.CssBuilder.Default(System.String)">
+            <summary>
+            Creates a new <see cref="T:Arcadia.Core.Utilities.CssBuilder"/> with an optional default class.
+            </summary>
+            <param name="defaultClass">The default CSS class to start with.</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.CssBuilder.AddClass(System.String)">
+            <summary>
+            Adds a CSS class unconditionally.
+            </summary>
+            <param name="cssClass">The CSS class to add.</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.CssBuilder.AddClass(System.String,System.Boolean)">
+            <summary>
+            Adds a CSS class when the condition is true.
+            </summary>
+            <param name="cssClass">The CSS class to add.</param>
+            <param name="when">The condition that must be true to add the class.</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.CssBuilder.AddClass(System.String,System.Func{System.Boolean})">
+            <summary>
+            Adds a CSS class when the condition function returns true.
+            </summary>
+            <param name="cssClass">The CSS class to add.</param>
+            <param name="when">A function returning the condition.</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.CssBuilder.AddClass(System.Func{System.String},System.Boolean)">
+            <summary>
+            Adds a CSS class produced by a factory when the condition is true.
+            </summary>
+            <param name="cssClassFactory">A function that produces the CSS class.</param>
+            <param name="when">The condition that must be true to add the class.</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.CssBuilder.Build">
+            <summary>
+            Builds the final CSS class string.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.CssBuilder.ToString">
+            <inheritdoc />
+        </member>
+        <member name="T:Arcadia.Core.Utilities.IdGenerator">
+            <summary>
+            Generates unique, deterministic IDs suitable for HTML element identification
+            and ARIA attribute linking.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.IdGenerator.Generate">
+            <summary>
+            Generates a unique ID with the default "arcadia-" prefix.
+            Thread-safe and guaranteed unique within the application lifetime.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.IdGenerator.Generate(System.String)">
+            <summary>
+            Generates a unique ID with the specified prefix.
+            </summary>
+            <param name="prefix">The prefix for the generated ID (e.g., "arcadia-input").</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.IdGenerator.Reset">
+            <summary>
+            Resets the counter. Intended for testing only.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Core.Utilities.StyleBuilder">
+            <summary>
+            Fluent builder for constructing inline CSS style strings.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.StyleBuilder.Default(System.String)">
+            <summary>
+            Creates a new <see cref="T:Arcadia.Core.Utilities.StyleBuilder"/> with an optional initial style.
+            </summary>
+            <param name="initialStyle">An initial style string.</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.StyleBuilder.AddStyle(System.String,System.String)">
+            <summary>
+            Adds a style property unconditionally.
+            </summary>
+            <param name="property">The CSS property name (e.g., "color").</param>
+            <param name="value">The CSS property value (e.g., "red").</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.StyleBuilder.AddStyle(System.String,System.String,System.Boolean)">
+            <summary>
+            Adds a style property when the condition is true.
+            </summary>
+            <param name="property">The CSS property name.</param>
+            <param name="value">The CSS property value.</param>
+            <param name="when">The condition that must be true to add the style.</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.StyleBuilder.AddStyle(System.String,System.String,System.Func{System.Boolean})">
+            <summary>
+            Adds a style property when the condition function returns true.
+            </summary>
+            <param name="property">The CSS property name.</param>
+            <param name="value">The CSS property value.</param>
+            <param name="when">A function returning the condition.</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.StyleBuilder.AddRaw(System.String)">
+            <summary>
+            Adds a raw style string unconditionally.
+            </summary>
+            <param name="style">A raw CSS style string (e.g., "color: red; font-size: 12px").</param>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.StyleBuilder.Build">
+            <summary>
+            Builds the final inline style string.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Core.Utilities.StyleBuilder.ToString">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

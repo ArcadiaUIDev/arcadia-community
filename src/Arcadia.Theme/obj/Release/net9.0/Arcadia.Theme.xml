@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Arcadia.Theme</name>
+    </assembly>
+    <members>
+        <member name="T:Arcadia.Theme.DarkTheme">
+            <summary>
+            The dark theme for Arcadia. All contrast ratios meet WCAG 2.1 AA.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Theme.DarkTheme.Name">
+            <inheritdoc />
+        </member>
+        <member name="M:Arcadia.Theme.DarkTheme.#ctor">
+            <summary>
+            Creates a new instance of the dark theme with all token values.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Theme.HelixThemeBase">
+            <summary>
+            Base implementation of <see cref="T:Arcadia.Core.Abstractions.IHelixTheme"/> backed by a dictionary of CSS custom properties.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Theme.HelixThemeBase.Name">
+            <inheritdoc />
+        </member>
+        <member name="P:Arcadia.Theme.HelixThemeBase.Properties">
+            <inheritdoc />
+        </member>
+        <member name="M:Arcadia.Theme.HelixThemeBase.GetProperty(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:Arcadia.Theme.HelixThemeBase.Set(System.String,System.String)">
+            <summary>
+            Sets a CSS custom property value. Used by derived themes to define their token values.
+            </summary>
+            <param name="propertyName">The CSS custom property name (e.g., "--arcadia-color-primary").</param>
+            <param name="value">The property value.</param>
+        </member>
+        <member name="T:Arcadia.Theme.LightTheme">
+            <summary>
+            The default light theme for Arcadia.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Theme.LightTheme.Name">
+            <inheritdoc />
+        </member>
+        <member name="M:Arcadia.Theme.LightTheme.#ctor">
+            <summary>
+            Creates a new instance of the light theme with all default token values.
+            </summary>
+        </member>
+        <member name="T:Arcadia.Theme.ThemeProvider">
+            <summary>
+            Wraps content in a themed container. Applies the active theme's CSS custom properties
+            via a <c>data-arcadia-theme</c> attribute and cascades the <see cref="P:Arcadia.Theme.ThemeProvider.ThemeService"/>
+            to all descendant components.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Theme.ThemeProvider.Theme">
+            <summary>
+            Gets or sets the theme service instance. If not provided, falls back to DI.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Theme.ThemeProvider.Density">
+            <summary>
+            Gets or sets the density mode. Valid values: "compact", "default", "comfortable".
+            </summary>
+        </member>
+        <member name="P:Arcadia.Theme.ThemeProvider.ChildContent">
+            <summary>
+            Gets or sets the child content to render inside the themed container.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Theme.ThemeProvider.OnInitialized">
+            <inheritdoc />
+        </member>
+        <member name="M:Arcadia.Theme.ThemeProvider.Dispose">
+            <inheritdoc />
+        </member>
+        <member name="T:Arcadia.Theme.ThemeService">
+            <summary>
+            Manages the active theme and notifies subscribers when it changes.
+            Register as a scoped service in DI.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Theme.ThemeService.#ctor(Arcadia.Core.Abstractions.IHelixTheme)">
+            <summary>
+            Creates a new <see cref="T:Arcadia.Theme.ThemeService"/> with the specified default theme.
+            </summary>
+            <param name="defaultTheme">The initial active theme.</param>
+        </member>
+        <member name="M:Arcadia.Theme.ThemeService.#ctor">
+            <summary>
+            Creates a new <see cref="T:Arcadia.Theme.ThemeService"/> with the light theme as default.
+            </summary>
+        </member>
+        <member name="P:Arcadia.Theme.ThemeService.CurrentTheme">
+            <summary>
+            Gets the currently active theme.
+            </summary>
+        </member>
+        <member name="E:Arcadia.Theme.ThemeService.OnThemeChanged">
+            <summary>
+            Raised when the active theme changes.
+            </summary>
+        </member>
+        <member name="M:Arcadia.Theme.ThemeService.SetTheme(Arcadia.Core.Abstractions.IHelixTheme)">
+            <summary>
+            Sets the active theme and notifies all subscribers.
+            </summary>
+            <param name="theme">The new theme to activate.</param>
+        </member>
+    </members>
+</doc>

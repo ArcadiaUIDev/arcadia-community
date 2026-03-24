@@ -1,0 +1,350 @@
+{
+  "Version": 1,
+  "Hash": "gBxtHxbFHngOaHHs1LJx3LcE523u+bU3+iRHuMObeXI=",
+  "Source": "Arcadia.Notifications",
+  "BasePath": "_content/Arcadia.Notifications",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [
+    {
+      "Identity": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/Arcadia.Core.csproj",
+      "Version": 2,
+      "Source": "Arcadia.Core",
+      "GetPublishAssetsTargets": "ComputeReferencedStaticWebAssetsPublishManifest;GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "Configuration=Debug;Platform=AnyCPU;TargetFramework=net6.0",
+      "AdditionalPublishPropertiesToRemove": "RuntimeIdentifier;SelfContained",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "Configuration=Debug;Platform=AnyCPU;TargetFramework=net6.0",
+      "AdditionalBuildPropertiesToRemove": "RuntimeIdentifier;SelfContained"
+    }
+  ],
+  "DiscoveryPatterns": [
+    {
+      "Name": "Arcadia.Core/wwwroot",
+      "Source": "Arcadia.Core",
+      "ContentRoot": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/",
+      "BasePath": "_content/Arcadia.Core",
+      "Pattern": "**"
+    },
+    {
+      "Name": "Arcadia.Notifications/wwwroot",
+      "Source": "Arcadia.Notifications",
+      "ContentRoot": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Notifications/wwwroot/",
+      "BasePath": "_content/Arcadia.Notifications",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/css/arcadia-core.css",
+      "SourceId": "Arcadia.Core",
+      "SourceType": "Project",
+      "ContentRoot": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/",
+      "BasePath": "_content/Arcadia.Core",
+      "RelativePath": "css/arcadia-core#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "Server",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "ez21yvi8i2",
+      "Integrity": "WiNt56p4wSd6A09ll1dqQWCxA8Tssoz0TUYTtC5RmS0=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/css/arcadia-core.css"
+    },
+    {
+      "Identity": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/js/focusTrap.js",
+      "SourceId": "Arcadia.Core",
+      "SourceType": "Project",
+      "ContentRoot": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/",
+      "BasePath": "_content/Arcadia.Core",
+      "RelativePath": "js/focusTrap#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "Server",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "dyyvhfcfas",
+      "Integrity": "S3Bh0hXY/Yq93bnKVmeG63kh3COxxCFqwlXztWawPOo=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/js/focusTrap.js"
+    },
+    {
+      "Identity": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Notifications/wwwroot/css/arcadia-notifications.css",
+      "SourceId": "Arcadia.Notifications",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Notifications/wwwroot/",
+      "BasePath": "_content/Arcadia.Notifications",
+      "RelativePath": "css/arcadia-notifications#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "Server",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "nwuir3kgu0",
+      "Integrity": "CWwfz7TLuce/zAT3vrZTzuUV6TaH6o7unYu+cMBN+w4=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/css/arcadia-notifications.css"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "_content/Arcadia.Core/css/arcadia-core.css",
+      "AssetFile": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/css/arcadia-core.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "358"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"WiNt56p4wSd6A09ll1dqQWCxA8Tssoz0TUYTtC5RmS0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 00:53:15 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-WiNt56p4wSd6A09ll1dqQWCxA8Tssoz0TUYTtC5RmS0="
+        }
+      ]
+    },
+    {
+      "Route": "_content/Arcadia.Core/css/arcadia-core.ez21yvi8i2.css",
+      "AssetFile": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/css/arcadia-core.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "358"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"WiNt56p4wSd6A09ll1dqQWCxA8Tssoz0TUYTtC5RmS0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 00:53:15 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "ez21yvi8i2"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-WiNt56p4wSd6A09ll1dqQWCxA8Tssoz0TUYTtC5RmS0="
+        },
+        {
+          "Name": "label",
+          "Value": "_content/Arcadia.Core/css/arcadia-core.css"
+        }
+      ]
+    },
+    {
+      "Route": "_content/Arcadia.Core/js/focusTrap.dyyvhfcfas.js",
+      "AssetFile": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/js/focusTrap.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "522"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"S3Bh0hXY/Yq93bnKVmeG63kh3COxxCFqwlXztWawPOo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 00:53:15 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "dyyvhfcfas"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-S3Bh0hXY/Yq93bnKVmeG63kh3COxxCFqwlXztWawPOo="
+        },
+        {
+          "Name": "label",
+          "Value": "_content/Arcadia.Core/js/focusTrap.js"
+        }
+      ]
+    },
+    {
+      "Route": "_content/Arcadia.Core/js/focusTrap.js",
+      "AssetFile": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Core/wwwroot/js/focusTrap.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "522"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"S3Bh0hXY/Yq93bnKVmeG63kh3COxxCFqwlXztWawPOo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 00:53:15 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-S3Bh0hXY/Yq93bnKVmeG63kh3COxxCFqwlXztWawPOo="
+        }
+      ]
+    },
+    {
+      "Route": "css/arcadia-notifications.css",
+      "AssetFile": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Notifications/wwwroot/css/arcadia-notifications.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4114"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"CWwfz7TLuce/zAT3vrZTzuUV6TaH6o7unYu+cMBN+w4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 00:53:15 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-CWwfz7TLuce/zAT3vrZTzuUV6TaH6o7unYu+cMBN+w4="
+        }
+      ]
+    },
+    {
+      "Route": "css/arcadia-notifications.nwuir3kgu0.css",
+      "AssetFile": "/Users/mdrimonakos/Documents/repos/helixui/src/Arcadia.Notifications/wwwroot/css/arcadia-notifications.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4114"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"CWwfz7TLuce/zAT3vrZTzuUV6TaH6o7unYu+cMBN+w4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 00:53:15 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "nwuir3kgu0"
+        },
+        {
+          "Name": "label",
+          "Value": "css/arcadia-notifications.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-CWwfz7TLuce/zAT3vrZTzuUV6TaH6o7unYu+cMBN+w4="
+        }
+      ]
+    }
+  ]
+}
