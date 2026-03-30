@@ -2,11 +2,16 @@
 @typeparam T
 @inherits Arcadia.Charts.Core.ChartBase<T>
 
-@if (Data is not null && Data.Count > 1 && XField is not null && Series is not null)
+<div class="arcadia-chart @(AwaitingMeasurement || Loading ? "arcadia-chart--loading" : "")" @ref="ContainerRef"
+     style="@GetContainerStyle()" @attributes="AdditionalAttributes">
+@if (AwaitingMeasurement)
 {
-    <div class="arcadia-chart" @ref="ContainerRef" style="@Style" @attributes="AdditionalAttributes">
-        <ChartToolbar OnExportPng="@(() => ExportPngAsync())" OnExportSvg="@(() => ExportSvgFileAsync())" />
-        <svg width="@EffectiveWidth" height="@Height" viewBox="0 0 @EffectiveWidth @Height"
+    @* Skeleton — waiting for ResizeObserver to measure container *@
+}
+else if (Data is not null && Data.Count > 1 && XField is not null && Series is not null && _yScale is not null)
+{
+        @if (ShowToolbar) { <ChartToolbar OnExportPng="@(() => ExportPngAsync())" OnExportSvg="@(() => ExportSvgFileAsync())" /> }
+        <svg width="@SvgWidth" height="@Height" viewBox="0 0 @EffectiveWidth @Height"
              role="figure" data-chart="true" aria-label="@(AriaLabel ?? Title ?? "Line chart")"
              class="@CssClass"
              @onmouseleave="HandleMouseLeave"
@@ -28,7 +33,7 @@
                 {
                     var y = _yScale!.Scale(tick.Value);
                     <line x1="@F(_layout.PlotArea.X)" y1="@F(y)" x2="@F(_layout.PlotArea.X + _layout.PlotArea.Width)" y2="@F(y)"
-                          stroke="currentColor" opacity="0.12" stroke-width="1" stroke-dasharray="4,4" />
+                          stroke="currentColor" opacity="@GridOpacity.ToString("F2")" stroke-width="1" stroke-dasharray="4,4" />
                 }
             }
 
@@ -37,6 +42,20 @@
             {
                 var y = _yScale!.Scale(tick.Value);
                 <SvgText x="@F(_layout.PlotArea.X - 8)" y="@F(y + 4)" text-anchor="end" class="arcadia-chart__tick-label">@(YAxisFormatString is not null ? tick.Value.ToString(YAxisFormatString, FormatProvider) : tick.Label)</SvgText>
+            }
+
+            @* Secondary Y-axis labels (right side) *@
+            @if (HasSecondaryYAxis && _y2Scale is not null)
+            {
+                @foreach (var tick in _layout.Y2Ticks)
+                {
+                    var y2 = _y2Scale.Scale(tick.Value);
+                    <SvgText x="@F(_layout.PlotArea.X + _layout.PlotArea.Width + 8)" y="@F(y2 + 4)"
+                          text-anchor="start" class="arcadia-chart__tick-label">@(YAxis2FormatString is not null ? tick.Value.ToString(YAxis2FormatString, FormatProvider) : tick.Label)</SvgText>
+                }
+                <line x1="@F(_layout.PlotArea.X + _layout.PlotArea.Width)" y1="@F(_layout.PlotArea.Y)"
+                      x2="@F(_layout.PlotArea.X + _layout.PlotArea.Width)" y2="@F(_layout.PlotArea.Y + _layout.PlotArea.Height)"
+                      stroke="currentColor" opacity="@AxisLineOpacity.ToString("F2")" stroke-width="1" />
             }
 
             @* X-axis labels *@
@@ -59,7 +78,8 @@
             }
 
             @* Series *@
-            <g class="arcadia-slide-group" clip-path="@(SlidingWindow > 0 ? "url(#arcadia-slide-clip)" : "")">
+            <g class="arcadia-slide-group" clip-path="@(SlidingWindow > 0 ? "url(#arcadia-slide-clip)" : "")"
+               style="@GetSlideStyle()">
             @for (var si = 0; si < Series.Count; si++)
             {
                 var series = Series[si];
@@ -102,7 +122,7 @@
                         var barH = Math.Abs(pt.Y - zeroY);
                         <rect x="@F(barX)" y="@F(barY)" width="@F(barWidth)" height="@F(Math.Max(1, barH))"
                               rx="3" fill="@color" opacity="0.8"
-                              class="arcadia-chart__bar @(AnimateOnLoad ? "arcadia-animate-bar" : "")"
+                              class="arcadia-chart__bar @(AnimateOnLoad && ShouldStagger(Data!.Count) ? "arcadia-animate-bar" : "")"
                               @onmouseover="@(e => ShowTooltipForPoint(series.Name, pt.Value, e.ClientX, e.ClientY))"
                               @onmouseout="HideTooltipAction" />
                     }
@@ -113,11 +133,15 @@
                 {
                     @foreach (var pt in _dataPoints[si])
                     {
-                        <circle cx="@F(pt.X)" cy="@F(pt.Y)" r="3" fill="@color"
-                                class="arcadia-chart__point @(AnimateOnLoad ? "arcadia-animate-point" : "")"
-                                style="@(AnimateOnLoad ? $"animation-delay: {pt.Index * 40}ms;" : "")"
-                                @onmouseover="@(e => ShowTooltipForPoint(series.Name, pt.Value, e.ClientX, e.ClientY))"
-                                @onmouseout="HideTooltipAction" />
+                        var pointColor = (series.PointColorField is not null && pt.Index < Data!.Count)
+                            ? series.PointColorField(Data[pt.Index]) ?? color
+                            : color;
+                        <circle cx="@F(pt.X)" cy="@F(pt.Y)" r="@PointRadius.ToString("F1")" fill="@pointColor"
+                                class="arcadia-chart__point @(AnimateOnLoad && ShouldStagger(Data!.Count) ? "arcadia-animate-point" : "")"
+                                style="@GetPointStyle(pt.Index)"
+                                @onmouseover="@(e => HandlePointHover(series.Name, pt, e))"
+                                @onmouseout="HideTooltipOrTemplate"
+                                @onclick="@(() => HandlePointClick(pt.Index))" />
                     }
                 }
 
@@ -141,12 +165,22 @@
             }
 
             @* Annotations *@
-            @if (Annotations is not null)
+            @if (Annotations is not null && _yScale is not null)
             {
                 @foreach (var ann in Annotations)
                 {
-                    if (ann.DataIndex >= 0 && ann.DataIndex < Data.Count)
+                    @if (ann.YValue.HasValue)
                     {
+                        @* Horizontal reference line at Y value *@
+                        var hy = _yScale.Scale(ann.YValue.Value);
+                        <line x1="@F(_layout.PlotArea.X)" y1="@F(hy)" x2="@F(_layout.PlotArea.X + _layout.PlotArea.Width)" y2="@F(hy)"
+                              stroke="@ann.Color" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.7" />
+                        <SvgText x="@F(_layout.PlotArea.X + _layout.PlotArea.Width + 4)" y="@F(hy + 4)" text-anchor="start"
+                              style="@($"font-size:10px; fill:{ann.Color}; font-weight:600;")">@ann.Label</SvgText>
+                    }
+                    else if (ann.DataIndex >= 0 && ann.DataIndex < Data.Count)
+                    {
+                        @* Vertical marker at data index *@
                         var ax = _layout.PlotArea.X + (ann.DataIndex + 0.5) * (_layout.PlotArea.Width / Data.Count);
                         @if (ann.ShowLine)
                         {
@@ -154,7 +188,7 @@
                                   stroke="@ann.Color" stroke-width="1" stroke-dasharray="4,3" opacity="0.7" />
                         }
                         <SvgText x="@F(ax)" y="@F(_layout.PlotArea.Y + 14)" text-anchor="middle"
-                              style="@($"font-size:10px; fill:{ann.Color}; font-weight:600; background: var(--g-card, rgba(0,0,0,0.5));")">@ann.Label</SvgText>
+                              style="@($"font-size:10px; fill:{ann.Color}; font-weight:600;")">@ann.Label</SvgText>
                     }
                 }
             }
@@ -162,10 +196,10 @@
             @* Axis lines *@
             <line x1="@F(_layout.PlotArea.X)" y1="@F(_layout.PlotArea.Y + _layout.PlotArea.Height)"
                   x2="@F(_layout.PlotArea.X + _layout.PlotArea.Width)" y2="@F(_layout.PlotArea.Y + _layout.PlotArea.Height)"
-                  stroke="currentColor" opacity="0.2" stroke-width="1" />
+                  stroke="currentColor" opacity="@AxisLineOpacity.ToString("F2")" stroke-width="1" />
             <line x1="@F(_layout.PlotArea.X)" y1="@F(_layout.PlotArea.Y)"
                   x2="@F(_layout.PlotArea.X)" y2="@F(_layout.PlotArea.Y + _layout.PlotArea.Height)"
-                  stroke="currentColor" opacity="0.2" stroke-width="1" />
+                  stroke="currentColor" opacity="@AxisLineOpacity.ToString("F2")" stroke-width="1" />
         </svg>
 
         @* Legend (clickable to toggle series) *@
@@ -191,16 +225,21 @@
 
         @* Hidden data table for screen readers *@
         <table class="arcadia-sr-only" aria-label="Chart data">
-            <thead><tr><th>@XAxisTitle</th>@foreach (var s in Series) { <th>@s.Name</th> }</tr></thead>
+            <thead><tr><th>@(XAxisTitle ?? "X")</th>@foreach (var s in Series) { <th>@s.Name@(s.YAxisIndex == 1 ? " (right axis)" : "")</th> }</tr></thead>
             <tbody>
                 @foreach (var item in Data)
                 {
                     <tr>
                         <td>@XField(item)</td>
-                        @foreach (var s in Series) { <td>@s.Field(item)</td> }
+                        @foreach (var s in Series) { <td>@FormatSrValue(s.Field(item))</td> }
                     </tr>
                 }
             </tbody>
         </table>
-    </div>
+        @if (RenderTooltipTemplate is not null) { @RenderTooltipTemplate }
 }
+else
+{
+    <NoDataState Message="@(NoDataMessage ?? "No data available")" Height="@Height" />
+}
+</div>

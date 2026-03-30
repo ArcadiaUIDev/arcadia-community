@@ -27,6 +27,12 @@ public partial class ArcadiaPieChart<T> : ChartBase<T>
     /// <summary>Minimum percentage for a slice to show its label. Smaller slices are label-free.</summary>
     [Parameter] public double MinLabelPercent { get; set; } = 5;
 
+    /// <summary>Stroke width for each pie slice border. Default is 2.</summary>
+    [Parameter] public double SliceStrokeWidth { get; set; } = 2;
+
+    /// <summary>Stroke color for each pie slice border. Default is "var(--arcadia-color-surface, #fff)".</summary>
+    [Parameter] public string SliceStrokeColor { get; set; } = "var(--arcadia-color-surface, #fff)";
+
     /// <summary>Fired when a pie slice is clicked.</summary>
     [Parameter] public EventCallback<T> OnSliceClick { get; set; }
 
@@ -110,6 +116,20 @@ public partial class ArcadiaPieChart<T> : ChartBase<T>
     }
 
 
+    private async Task HandleSliceClick(int index)
+    {
+        if (Data is null || index < 0 || index >= Data.Count) return;
+        if (OnSliceClick.HasDelegate)
+            await OnSliceClick.InvokeAsync(Data[index]);
+        if (OnPointClick.HasDelegate)
+            await OnPointClick.InvokeAsync(new PointClickEventArgs<T>
+            {
+                Item = Data[index],
+                DataIndex = index,
+                SeriesIndex = -1
+            });
+    }
+
     private async Task ShowPieTooltip(string name, double value, double percent, double x, double y)
     {
         if (Interop is null) return;
@@ -138,6 +158,19 @@ public partial class ArcadiaPieChart<T> : ChartBase<T>
         }
 
         return $"M{F(cx)},{F(cy)} L{F(x1)},{F(y1)} A{F(outerR)},{F(outerR)} 0 {largeArc},1 {F(x2)},{F(y2)} Z";
+    }
+
+    private string GetSliceStyle(int index)
+    {
+        var style = "";
+        if (AnimateOnLoad && ShouldStagger(_slices.Count))
+        {
+            var delay = GetAnimationDelay(index, _slices.Count, 100);
+            if (delay > 0) style += $"animation-delay: {delay}ms;";
+        }
+        if (OnPointClick.HasDelegate || OnSliceClick.HasDelegate)
+            style += "cursor:pointer;";
+        return style;
     }
 
     private static string F(double v) => v.ToString("F2");

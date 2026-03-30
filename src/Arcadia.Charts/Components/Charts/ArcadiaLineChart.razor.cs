@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using Arcadia.Core.Utilities;
 using Arcadia.Charts.Core;
 using Arcadia.Charts.Core.Data;
@@ -24,14 +25,28 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
     /// <summary>When true, area fills stack on top of each other instead of starting from zero.</summary>
     [Parameter] public bool Stacked { get; set; }
 
+    /// <summary>X-axis type: "category" (default, equal spacing) or "time" (continuous DateTime positioning).</summary>
+    [Parameter] public string XAxisType { get; set; } = "category";
+
+    private bool IsTimeAxis => string.Equals(XAxisType, "time", StringComparison.OrdinalIgnoreCase);
+
     private ChartLayoutResult _layout = new();
     private LinearScale? _yScale;
+    private LinearScale? _y2Scale;
+    private TimeScale? _xTimeScale;
+    private List<DateTime> _xDateTimes = new();
     private List<string> _xLabels = new();
     private Dictionary<int, string> _paths = new();
     private Dictionary<int, string> _areaPaths = new();
     private Dictionary<int, string> _trendlinePaths = new();
     private Dictionary<int, List<DataPointInfo>> _dataPoints = new();
     private Dictionary<int, Dictionary<int, double>> _stackBaselines = new();
+
+    // Change detection to skip unnecessary path recalculation
+    private int _lastDataCount;
+    private int _lastSeriesCount;
+    private double _lastWidth;
+    private double _lastHeight;
 
     private string? CssClass => CssBuilder.Default("arcadia-chart__svg")
         .AddClass(Class)
@@ -42,16 +57,61 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
         if (Data is null || Data.Count < 2 || XField is null || Series is null)
             return;
 
-        // Build X labels
-        _xLabels = Data.Select(d => FormatLabel(XField(d))).ToList();
+        // Quick change detection — skip full recalc if only cosmetic params changed
+        var dataCount = Data.Count;
+        var seriesCount = Series.Count;
+        var width = EffectiveWidth;
+        var height = Height;
+        var dataChanged = dataCount != _lastDataCount || seriesCount != _lastSeriesCount
+                       || Math.Abs(width - _lastWidth) > 0.5 || Math.Abs(height - _lastHeight) > 0.5;
+        // Always recalc on first render or if data/dimensions changed
+        // For non-data param changes (Title, ShowGrid, etc.), paths are still valid
+        _lastDataCount = dataCount;
+        _lastSeriesCount = seriesCount;
+        _lastWidth = width;
+        _lastHeight = height;
 
-        // Calculate Y range across all series (filter out NaN for null handling)
+        // Build X labels
+        _xDateTimes.Clear();
+        _xTimeScale = null;
+
+        if (IsTimeAxis)
+        {
+            _xDateTimes = Data.Select(d =>
+            {
+                var raw = XField(d);
+                return raw switch
+                {
+                    DateTime dt => dt,
+                    DateTimeOffset dto => dto.DateTime,
+#if NET6_0_OR_GREATER
+                    DateOnly dateOnly => dateOnly.ToDateTime(TimeOnly.MinValue),
+#endif
+                    _ => DateTime.MinValue
+                };
+            }).ToList();
+
+            var timeRange = _xDateTimes.Count > 1 ? _xDateTimes.Max() - _xDateTimes.Min() : TimeSpan.FromDays(1);
+            var timeTicks = TickGenerator.GenerateTimeTicks(_xDateTimes.Min(), _xDateTimes.Max(), XAxisMaxTicks);
+            var tickFormat = XAxisFormatString ?? TimeTickLabelFormatter.GetFormat(timeRange);
+            _xLabels = timeTicks.Select(t => t.ToString(tickFormat, FormatProvider)).ToList();
+        }
+        else
+        {
+            _xLabels = Data.Select(d => FormatLabel(XField(d))).ToList();
+        }
+
+        // Partition series by axis index
+        var primarySeries = Series.Where(s => s.YAxisIndex == 0).ToList();
+        var secondarySeries = Series.Where(s => s.YAxisIndex == 1).ToList();
+        HasSecondaryYAxis = secondarySeries.Count > 0;
+
+        // Calculate primary Y range (axis 0)
         List<double> allYValues;
         if (Stacked)
         {
-            // For stacked, the Y range needs to account for cumulative sums
             var cumulativeMax = new double[Data.Count];
-            foreach (var s in Series.Where(s => s.Visible))
+            foreach (var s in primarySeries.Where(s => s.Visible))
             {
                 for (var j = 0; j < Data.Count; j++)
                 {
@@ -64,13 +124,27 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
         }
         else
         {
-            allYValues = Series.SelectMany(s => Data.Select(d => s.Field(d)))
+            allYValues = primarySeries.SelectMany(s => Data.Select(d => s.Field(d)))
                 .Where(v => !double.IsNaN(v)).ToList();
         }
-        if (allYValues.Count == 0) return;
+        if (allYValues.Count == 0) allYValues.Add(0);
         var yMin = YAxisMin ?? allYValues.Min();
         var yMax = YAxisMax ?? allYValues.Max();
-        if (YAxisMin is null && yMin > 0) yMin = 0; // Include zero baseline unless manually set
+        if (YAxisMin is null && yMin > 0) yMin = 0;
+
+        // Calculate secondary Y range (axis 1)
+        double y2Min = 0, y2Max = 1;
+        if (HasSecondaryYAxis)
+        {
+            var y2Values = secondarySeries.SelectMany(s => Data.Select(d => s.Field(d)))
+                .Where(v => !double.IsNaN(v)).ToList();
+            if (y2Values.Count > 0)
+            {
+                y2Min = YAxis2Min ?? y2Values.Min();
+                y2Max = YAxis2Max ?? y2Values.Max();
+                if (YAxis2Min is null && y2Min > 0) y2Min = 0;
+            }
+        }
 
         _layout = LayoutEngine.Calculate(new ChartLayoutInput
         {
@@ -82,14 +156,35 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
             XTickLabels = _xLabels,
             YMin = yMin,
             YMax = yMax,
-            SeriesNames = Series.Select(s => s.Name).ToList()
+            SeriesNames = Series.Select(s => s.Name).ToList(),
+            HasSecondaryYAxis = HasSecondaryYAxis,
+            Y2Min = HasSecondaryYAxis ? y2Min : null,
+            Y2Max = HasSecondaryYAxis ? y2Max : null,
+            Y2AxisTitle = YAxis2Title
         });
 
-        var yTicks = TickGenerator.GenerateNumericTicks(yMin, yMax, YAxisMaxTicks);
-        _yScale = new LinearScale(
+        var yTicks = CreateYTicks(yMin, yMax);
+        _yScale = CreateYScale(
             yTicks.Min(), yTicks.Max(),
             _layout.PlotArea.Y + _layout.PlotArea.Height,
             _layout.PlotArea.Y);
+
+        // Build secondary Y scale
+        if (HasSecondaryYAxis)
+        {
+            var y2Ticks = CreateYTicks(y2Min, y2Max);
+            _y2Scale = CreateYScale(
+                y2Ticks.Min(), y2Ticks.Max(),
+                _layout.PlotArea.Y + _layout.PlotArea.Height,
+                _layout.PlotArea.Y);
+        }
+        else { _y2Scale = null; }
+
+        // Build TimeScale for continuous X positioning
+        if (IsTimeAxis && _xDateTimes.Count > 1)
+        {
+            _xTimeScale = TimeScale.FromData(_xDateTimes, _layout.PlotArea.X, _layout.PlotArea.X + _layout.PlotArea.Width);
+        }
 
         // Build SVG paths for each series
         _paths.Clear();
@@ -108,7 +203,9 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
 
             for (var i = 0; i < Data.Count; i++)
             {
-                var x = _layout.PlotArea.X + (i + 0.5) * (_layout.PlotArea.Width / Data.Count);
+                var x = IsTimeAxis && _xTimeScale is not null && i < _xDateTimes.Count
+                    ? _xTimeScale.Scale(_xDateTimes[i])
+                    : _layout.PlotArea.X + (i + 0.5) * (_layout.PlotArea.Width / Data.Count);
                 var value = series.Field(Data[i]);
                 var isNull = double.IsNaN(value);
 
@@ -144,7 +241,8 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
                         }
                     }
                 }
-                var y = _yScale.Scale(Stacked ? stackedValue : value);
+                var yScale = series.YAxisIndex == 1 && _y2Scale is not null ? _y2Scale : _yScale!;
+                var y = yScale.Scale(Stacked ? stackedValue : value);
                 currentSegment.Add((x, y, i));
                 rawValues.Add(value);
                 seriesPoints.Add(new DataPointInfo { X = x, Y = y, Value = value, Index = i });
@@ -242,7 +340,8 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
                     for (var i = 0; i < trendValues.Length && i < seriesPoints.Count; i++)
                     {
                         var px = seriesPoints[i].X;
-                        var py = _yScale.Scale(trendValues[i]);
+                        var trendScale = series.YAxisIndex == 1 && _y2Scale is not null ? _y2Scale : _yScale!;
+                        var py = trendScale.Scale(trendValues[i]);
                         trendPoints.Add($"{F(px)},{F(py)}");
                     }
 
@@ -261,13 +360,6 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
         if (XAxisFormatString is not null && value is IFormattable formattable)
             return formattable.ToString(XAxisFormatString, FormatProvider);
         return value.ToString() ?? "";
-    }
-
-    internal string FormatYTick(double value)
-    {
-        if (YAxisFormatString is not null)
-            return value.ToString(YAxisFormatString, FormatProvider);
-        return _layout.YTicks.FirstOrDefault(t => Math.Abs(t.Value - value) < double.Epsilon)?.Label ?? value.ToString("G4");
     }
 
     internal string FormatDataLabel(double value) => FormatValue(value, DataLabelFormatString);
@@ -294,6 +386,19 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
         }
     }
 
+    // ── Slide animation state (CSS-driven, no JS) ──
+    private enum SlideState { Idle, Offset, Animating }
+    private SlideState _slideState = SlideState.Idle;
+    private double _slideStepWidth;
+    private System.Threading.Timer? _slideCleanupTimer;
+
+    private string GetSlideStyle() => _slideState switch
+    {
+        SlideState.Offset => $"transform:translateX({_slideStepWidth.ToString("F1")}px);transition:none;",
+        SlideState.Animating => "transform:translateX(0);transition:transform 350ms cubic-bezier(0.22,0.61,0.36,1);",
+        _ => ""
+    };
+
     /// <summary>Appends a point and removes the first (sliding window in one call). Animates the transition.</summary>
     public void AppendAndSlide(T item)
     {
@@ -303,22 +408,48 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
             list.Add(item);
             if (list.Count > SlidingWindow && SlidingWindow > 0)
                 list.RemoveAt(0);
-            OnParametersSet();
-            InvokeAsync(async () =>
+
+            // Cancel any in-progress animation cleanup
+            _slideCleanupTimer?.Dispose();
+            _slideCleanupTimer = null;
+
+            if (wasAtCapacity && Data is not null && Data.Count > 1)
             {
-                StateHasChanged();
-                // Trigger slide animation if we removed a point
-                if (wasAtCapacity && Interop is not null && Data is not null && Data.Count > 1)
-                {
-                    var stepWidth = _layout.PlotArea.Width / Data.Count;
-                    try { await Interop.SlideChartContentAsync(ContainerRef, stepWidth, 300); }
-                    catch { /* disposed */ }
-                }
-            });
+                _slideStepWidth = _layout.PlotArea.Width / Data.Count;
+                _slideState = SlideState.Offset;
+            }
+            else
+            {
+                _slideState = SlideState.Idle;
+            }
+
+            OnParametersSet();
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        base.OnAfterRender(firstRender);
+
+        if (_slideState == SlideState.Offset)
+        {
+            _slideState = SlideState.Animating;
+            InvokeAsync(StateHasChanged);
+
+            // Clean up after animation completes
+            _slideCleanupTimer?.Dispose();
+            _slideCleanupTimer = new System.Threading.Timer(_ =>
+            {
+                _slideState = SlideState.Idle;
+                _slideStepWidth = 0;
+                InvokeAsync(StateHasChanged);
+            }, null, 400, System.Threading.Timeout.Infinite);
         }
     }
 
     /// <summary>Maximum number of points to keep in sliding window mode. 0 = no limit.</summary>
+    /// <remarks>When exceeded, oldest point is removed and chart slides left. Use AppendAndSlide() for smooth animation.</remarks>
     [Parameter] public int SlidingWindow { get; set; }
 
     private double _crosshairX;
@@ -349,6 +480,40 @@ public partial class ArcadiaLineChart<T> : ChartBase<T>
             OnParametersSet(); // Recalculate paths
             StateHasChanged();
         }
+    }
+
+    private string GetPointStyle(int index)
+    {
+        var style = "";
+        if (AnimateOnLoad && ShouldStagger(Data?.Count ?? 0))
+        {
+            var delay = GetAnimationDelay(index, Data?.Count ?? 0, 40);
+            if (delay > 0) style += $"animation-delay: {delay}ms;";
+        }
+        if (OnPointClick.HasDelegate)
+            style += "cursor:pointer;";
+        return style;
+    }
+
+    private async Task HandlePointHover(string seriesName, DataPointInfo pt, Microsoft.AspNetCore.Components.Web.MouseEventArgs e)
+    {
+        if (Data is not null && pt.Index >= 0 && pt.Index < Data.Count)
+        {
+            var item = Data[pt.Index];
+            var fallbackHtml = $"<div style='font-weight:600;margin-bottom:2px'>{seriesName}</div><div>{FormatValue(pt.Value, YAxisFormatString ?? DataLabelFormatString)}</div>";
+            await ShowTooltipOrTemplate(item, fallbackHtml, e.ClientX, e.ClientY);
+        }
+    }
+
+    private async Task HandlePointClick(int index)
+    {
+        if (OnPointClick.HasDelegate && Data is not null && index >= 0 && index < Data.Count)
+            await OnPointClick.InvokeAsync(new PointClickEventArgs<T>
+            {
+                Item = Data[index],
+                DataIndex = index,
+                SeriesIndex = -1
+            });
     }
 
     private static string F(double v) => v.ToString("F1");

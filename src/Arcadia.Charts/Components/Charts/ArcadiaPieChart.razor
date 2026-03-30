@@ -2,11 +2,12 @@
 @typeparam T
 @inherits Arcadia.Charts.Core.ChartBase<T>
 
-@if (Data is not null && Data.Count > 0 && NameField is not null && ValueField is not null)
-{
-    <div class="arcadia-chart" @ref="ContainerRef" style="@Style" @attributes="AdditionalAttributes">
-        <ChartToolbar OnExportPng="@(() => ExportPngAsync())" OnExportSvg="@(() => ExportSvgFileAsync())" />
-        <svg width="@EffectiveWidth" height="@Height" viewBox="0 0 @EffectiveWidth @Height"
+<div class="arcadia-chart @(AwaitingMeasurement || Loading ? "arcadia-chart--loading" : "")" @ref="ContainerRef" style="@GetContainerStyle()" @attributes="AdditionalAttributes">
+@if (AwaitingMeasurement) {
+}
+else if (Data is not null && Data.Count > 0 && NameField is not null && ValueField is not null) {
+        @if (ShowToolbar) { <ChartToolbar OnExportPng="@(() => ExportPngAsync())" OnExportSvg="@(() => ExportSvgFileAsync())" /> }
+        <svg width="@SvgWidth" height="@Height" viewBox="0 0 @EffectiveWidth @Height"
              role="figure" data-chart="true" aria-label="@(AriaLabel ?? Title ?? "Pie chart")"
              class="@CssClass">
 
@@ -19,11 +20,12 @@
             @for (var i = 0; i < _slices.Count; i++)
             {
                 var slice = _slices[i];
-                <path d="@slice.Path" fill="@slice.Color" stroke="var(--arcadia-color-surface, #fff)" stroke-width="2"
+                <path d="@slice.Path" fill="@slice.Color" stroke="@SliceStrokeColor" stroke-width="@F(SliceStrokeWidth)"
                       class="arcadia-chart__pie-slice @(AnimateOnLoad ? "arcadia-animate-point" : "")"
-                      style="@(AnimateOnLoad ? $"animation-delay: {i * 100}ms;" : "")"
+                      style="@GetSliceStyle(i)"
                       @onmouseover="@(e => ShowPieTooltip(slice.Name, slice.Value, slice.Percent, e.ClientX, e.ClientY))"
-                      @onmouseout="HideTooltipAction" />
+                      @onmouseout="HideTooltipAction"
+                      @onclick="@(() => HandleSliceClick(slice.DataIndex))" />
 
                 @if (ShowLabels && slice.Percent >= MinLabelPercent && LabelFormat != PieLabelFormat.None)
                 {
@@ -56,5 +58,10 @@
                 }
             </tbody>
         </table>
-    </div>
+        @if (RenderTooltipTemplate is not null) { @RenderTooltipTemplate }
 }
+else
+{
+    <NoDataState Message="@(NoDataMessage ?? "No data available")" Height="@Height" />
+}
+</div>

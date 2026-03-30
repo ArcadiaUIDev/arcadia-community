@@ -2,11 +2,12 @@
 @typeparam T
 @inherits Arcadia.Charts.Core.ChartBase<T>
 
-@if (Data is not null && Data.Count > 0 && XField is not null && YField is not null)
-{
-    <div class="arcadia-chart" @ref="ContainerRef" style="@Style" @attributes="AdditionalAttributes">
-        <ChartToolbar OnExportPng="@(() => ExportPngAsync())" OnExportSvg="@(() => ExportSvgFileAsync())" />
-        <svg width="@EffectiveWidth" height="@Height" viewBox="0 0 @EffectiveWidth @Height"
+<div class="arcadia-chart @(AwaitingMeasurement || Loading ? "arcadia-chart--loading" : "")" @ref="ContainerRef" style="@GetContainerStyle()" @attributes="AdditionalAttributes">
+@if (AwaitingMeasurement) {
+}
+else if (Data is not null && Data.Count > 0 && XField is not null && YField is not null && _yScale is not null) {
+        @if (ShowToolbar) { <ChartToolbar OnExportPng="@(() => ExportPngAsync())" OnExportSvg="@(() => ExportSvgFileAsync())" /> }
+        <svg width="@SvgWidth" height="@Height" viewBox="0 0 @EffectiveWidth @Height"
              role="figure" data-chart="true" aria-label="@(AriaLabel ?? Title ?? "Scatter chart")"
              class="@CssClass"
              @onmouseleave="HideTooltipAction">
@@ -22,7 +23,7 @@
                 {
                     var y = _yScale!.Scale(tick.Value);
                     <line x1="@F(_layout.PlotArea.X)" y1="@F(y)" x2="@F(_layout.PlotArea.X + _layout.PlotArea.Width)" y2="@F(y)"
-                          stroke="currentColor" opacity="0.12" stroke-width="1" stroke-dasharray="4,4" />
+                          stroke="currentColor" opacity="@GridOpacity.ToString("F2")" stroke-width="1" stroke-dasharray="4,4" />
                 }
             }
 
@@ -39,7 +40,7 @@
                 <path d="@_trendlinePath" fill="none" stroke="@trendColor"
                       stroke-width="@F(Trendline.StrokeWidth)"
                       stroke-dasharray="@(Trendline.Dashed ? "8,4" : "")"
-                      opacity="0.6" class="arcadia-chart__trendline" />
+                      opacity="@TrendlineOpacity.ToString("F2")" class="arcadia-chart__trendline" />
             }
 
             @* Points *@
@@ -48,14 +49,15 @@
                 var item = Data[i];
                 var px = _xScale!.Scale(XField(item));
                 var py = _yScale!.Scale(YField(item));
-                var size = SizeField is not null ? Math.Max(3, Math.Sqrt(SizeField(item)) * 2) : PointSize;
+                var size = SizeField is not null ? Math.Max(PointRadius, Math.Sqrt(SizeField(item)) * 2) : PointSize;
                 var color = ResolveColor(Color, 0);
 
-                <circle cx="@F(px)" cy="@F(py)" r="@F(size)" fill="@color" opacity="0.7"
-                        class="arcadia-chart__point @(AnimateOnLoad ? "arcadia-animate-point" : "")"
-                        style="@(AnimateOnLoad ? $"animation-delay: {i * 20}ms;" : "")"
+                <circle cx="@F(px)" cy="@F(py)" r="@F(size)" fill="@color" opacity="@PointOpacity.ToString("F2")"
+                        class="arcadia-chart__point @(AnimateOnLoad && ShouldStagger(Data!.Count) ? "arcadia-animate-point" : "")"
+                        style="@GetPointStyle(i)"
                         @onmouseover="@(e => ShowScatterTooltip(XField(item), YField(item), e.ClientX, e.ClientY))"
-                        @onmouseout="HideTooltipAction" />
+                        @onmouseout="HideTooltipAction"
+                        @onclick="@(() => HandlePointClick(item, i))" />
 
                 @if (ShowDataLabels)
                 {
@@ -66,10 +68,10 @@
 
             <line x1="@F(_layout.PlotArea.X)" y1="@F(_layout.PlotArea.Y + _layout.PlotArea.Height)"
                   x2="@F(_layout.PlotArea.X + _layout.PlotArea.Width)" y2="@F(_layout.PlotArea.Y + _layout.PlotArea.Height)"
-                  stroke="currentColor" opacity="0.2" stroke-width="1" />
+                  stroke="currentColor" opacity="@AxisLineOpacity.ToString("F2")" stroke-width="1" />
             <line x1="@F(_layout.PlotArea.X)" y1="@F(_layout.PlotArea.Y)"
                   x2="@F(_layout.PlotArea.X)" y2="@F(_layout.PlotArea.Y + _layout.PlotArea.Height)"
-                  stroke="currentColor" opacity="0.2" stroke-width="1" />
+                  stroke="currentColor" opacity="@AxisLineOpacity.ToString("F2")" stroke-width="1" />
         </svg>
 
         <table class="arcadia-sr-only" aria-label="Chart data">
@@ -81,5 +83,10 @@
                 }
             </tbody>
         </table>
-    </div>
+        @if (RenderTooltipTemplate is not null) { @RenderTooltipTemplate }
 }
+else
+{
+    <NoDataState Message="@(NoDataMessage ?? "No data available")" Height="@Height" />
+}
+</div>

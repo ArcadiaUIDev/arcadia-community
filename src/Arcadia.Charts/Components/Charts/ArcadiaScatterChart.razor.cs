@@ -35,6 +35,12 @@ public partial class ArcadiaScatterChart<T> : ChartBase<T>
     /// <summary>Trendline configuration for the scatter data.</summary>
     [Parameter] public TrendlineConfig? Trendline { get; set; }
 
+    /// <summary>Opacity of data points (0.0 to 1.0). Default is 0.7.</summary>
+    [Parameter] public double PointOpacity { get; set; } = 0.7;
+
+    /// <summary>Opacity of the trendline (0.0 to 1.0). Default is 0.6.</summary>
+    [Parameter] public double TrendlineOpacity { get; set; } = 0.6;
+
     /// <summary>Whether to show data labels on points.</summary>
 
     /// <summary>Format string for data labels.</summary>
@@ -72,10 +78,10 @@ public partial class ArcadiaScatterChart<T> : ChartBase<T>
         });
 
         var xTicks = TickGenerator.GenerateNumericTicks(xValues.Min(), xValues.Max(), 8);
-        var yTicks = TickGenerator.GenerateNumericTicks(yValues.Min(), yValues.Max(), 8);
+        var yTicks = CreateYTicks(yValues.Min(), yValues.Max());
 
         _xScale = new LinearScale(xTicks.Min(), xTicks.Max(), _layout.PlotArea.X, _layout.PlotArea.X + _layout.PlotArea.Width);
-        _yScale = new LinearScale(yTicks.Min(), yTicks.Max(), _layout.PlotArea.Y + _layout.PlotArea.Height, _layout.PlotArea.Y);
+        _yScale = CreateYScale(yTicks.Min(), yTicks.Max(), _layout.PlotArea.Y + _layout.PlotArea.Height, _layout.PlotArea.Y);
 
         // Trendline
         _trendlinePath = null;
@@ -129,5 +135,29 @@ public partial class ArcadiaScatterChart<T> : ChartBase<T>
         var html = $"<div>X: {xFmt}</div><div>Y: {yFmt}</div>";
         await Interop.ShowTooltipAsync(html, mouseX, mouseY);
     }
+    private string GetPointStyle(int index)
+    {
+        var style = "";
+        if (AnimateOnLoad && ShouldStagger(Data?.Count ?? 0))
+        {
+            var delay = GetAnimationDelay(index, Data?.Count ?? 0, 20);
+            if (delay > 0) style += $"animation-delay: {delay}ms;";
+        }
+        if (OnPointClick.HasDelegate)
+            style += "cursor:pointer;";
+        return style;
+    }
+
+    private async Task HandlePointClick(T item, int index)
+    {
+        if (OnPointClick.HasDelegate)
+            await OnPointClick.InvokeAsync(new PointClickEventArgs<T>
+            {
+                Item = item,
+                DataIndex = index,
+                SeriesIndex = -1
+            });
+    }
+
     private static string F(double v) => v.ToString("F1");
 }

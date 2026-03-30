@@ -31,17 +31,21 @@ public partial class ArcadiaSparkline : Arcadia.Core.Base.ArcadiaComponentBase
     /// <summary>Accessible label for the sparkline.</summary>
     [Parameter] public string? AriaLabel { get; set; }
 
+    private string DefaultAriaLabel => Data is { Count: > 0 }
+        ? $"Sparkline chart with {Data.Count} data points, range {Data.Min():G4} to {Data.Max():G4}"
+        : "Sparkline chart";
+
     private string? _pathData;
     private string? _areaPath;
 
     private string ResolvedColor => Color switch
     {
-        "primary" => "var(--arcadia-color-primary)",
-        "secondary" => "var(--arcadia-color-secondary)",
-        "success" => "var(--arcadia-color-success)",
-        "danger" => "var(--arcadia-color-danger)",
-        "warning" => "var(--arcadia-color-warning)",
-        "info" => "var(--arcadia-color-info)",
+        "primary" => "var(--arcadia-color-primary, #2563eb)",
+        "secondary" => "var(--arcadia-color-secondary, #7c3aed)",
+        "success" => "var(--arcadia-color-success, #16a34a)",
+        "danger" => "var(--arcadia-color-danger, #dc2626)",
+        "warning" => "var(--arcadia-color-warning, #d97706)",
+        "info" => "var(--arcadia-color-info, #0284c7)",
         _ => Color
     };
 

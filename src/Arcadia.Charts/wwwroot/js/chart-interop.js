@@ -180,7 +180,25 @@ export function enablePanZoom(containerEl, dotNetRef, options = {}) {
     }
   }, { passive: false });
   
-  // Pan via mouse drag
+  // Pan via mouse drag — store handlers for cleanup
+  const onMouseMove = e => {
+    if (!state.isPanning) return;
+    const dx = e.clientX - state.startX;
+    const dy = e.clientY - state.startY;
+    state.startX = e.clientX;
+    state.startY = e.clientY;
+
+    if (state.mode === 'x' || state.mode === 'xy') state.viewportX += dx;
+    if (state.mode === 'y' || state.mode === 'xy') state.viewportY += dy;
+
+    dotNetRef.invokeMethodAsync('OnPanChanged', state.viewportX, state.viewportY);
+  };
+
+  const onMouseUp = () => {
+    state.isPanning = false;
+    svg.style.cursor = '';
+  };
+
   svg.addEventListener('mousedown', e => {
     if (e.button !== 0) return;
     state.isPanning = true;
@@ -188,24 +206,11 @@ export function enablePanZoom(containerEl, dotNetRef, options = {}) {
     state.startY = e.clientY;
     svg.style.cursor = 'grabbing';
   });
-  
-  window.addEventListener('mousemove', e => {
-    if (!state.isPanning) return;
-    const dx = e.clientX - state.startX;
-    const dy = e.clientY - state.startY;
-    state.startX = e.clientX;
-    state.startY = e.clientY;
-    
-    if (state.mode === 'x' || state.mode === 'xy') state.viewportX += dx;
-    if (state.mode === 'y' || state.mode === 'xy') state.viewportY += dy;
-    
-    dotNetRef.invokeMethodAsync('OnPanChanged', state.viewportX, state.viewportY);
-  });
-  
-  window.addEventListener('mouseup', () => {
-    state.isPanning = false;
-    svg.style.cursor = '';
-  });
+
+  window.addEventListener('mousemove', onMouseMove);
+  window.addEventListener('mouseup', onMouseUp);
+  state._onMouseMove = onMouseMove;
+  state._onMouseUp = onMouseUp;
   
   // Touch pinch zoom
   let lastTouchDist = 0;
@@ -235,6 +240,11 @@ export function enablePanZoom(containerEl, dotNetRef, options = {}) {
 }
 
 export function disablePanZoom(containerEl) {
+  const state = panZoomState.get(containerEl);
+  if (state) {
+    if (state._onMouseMove) window.removeEventListener('mousemove', state._onMouseMove);
+    if (state._onMouseUp) window.removeEventListener('mouseup', state._onMouseUp);
+  }
   panZoomState.delete(containerEl);
 }
 
@@ -257,20 +267,32 @@ export function slideChartContent(containerEl, stepWidth, durationMs) {
   const group = svg.querySelector('.arcadia-slide-group');
   if (!group) return;
 
-  // Start offset to the right by one step
+  // Cancel any in-progress animation
+  if (group._slideRaf) cancelAnimationFrame(group._slideRaf);
+
+  // Immediately offset right by one step (positions are already at final state)
   group.style.transition = 'none';
   group.style.transform = `translateX(${stepWidth}px)`;
 
-  // Force reflow, then animate to 0
-  group.getBoundingClientRect();
-  group.style.transition = `transform ${durationMs}ms ease-out`;
-  group.style.transform = 'translateX(0)';
+  // Use rAF to ensure the browser paints the offset, then animate to final
+  group._slideRaf = requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      group.style.transition = `transform ${durationMs}ms cubic-bezier(0.25, 0.1, 0.25, 1)`;
+      group.style.transform = 'translateX(0)';
 
-  // Clean up after animation
-  setTimeout(() => {
-    group.style.transition = '';
-    group.style.transform = '';
-  }, durationMs + 50);
+      // Clean up after animation
+      const cleanup = () => {
+        group.style.transition = '';
+        group.style.transform = '';
+        group._slideRaf = null;
+        group.removeEventListener('transitionend', cleanup);
+      };
+      group.addEventListener('transitionend', cleanup, { once: true });
+
+      // Fallback cleanup if transitionend doesn't fire
+      setTimeout(cleanup, durationMs + 100);
+    });
+  });
 }
 
 // ── Get Element Bounds ───────────────────────────────

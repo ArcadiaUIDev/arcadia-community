@@ -2,11 +2,12 @@
 @typeparam T
 @inherits Arcadia.Charts.Core.ChartBase<T>
 
-@if (Data is not null && Data.Count > 0 && XField is not null && Series is not null)
-{
-    <div class="arcadia-chart" @ref="ContainerRef" style="@Style" @attributes="AdditionalAttributes">
-        <ChartToolbar OnExportPng="@(() => ExportPngAsync())" OnExportSvg="@(() => ExportSvgFileAsync())" />
-        <svg width="@EffectiveWidth" height="@Height" viewBox="0 0 @EffectiveWidth @Height"
+<div class="arcadia-chart @(AwaitingMeasurement || Loading ? "arcadia-chart--loading" : "")" @ref="ContainerRef" style="@GetContainerStyle()" @attributes="AdditionalAttributes">
+@if (AwaitingMeasurement) {
+}
+else if (Data is not null && Data.Count > 0 && XField is not null && Series is not null && _yScale is not null) {
+        @if (ShowToolbar) { <ChartToolbar OnExportPng="@(() => ExportPngAsync())" OnExportSvg="@(() => ExportSvgFileAsync())" /> }
+        <svg width="@SvgWidth" height="@Height" viewBox="0 0 @EffectiveWidth @Height"
              role="figure" data-chart="true" aria-label="@(AriaLabel ?? Title ?? "Bar chart")"
              @onmouseleave="HideTooltipAction"
              class="@CssClass">
@@ -22,7 +23,7 @@
                 {
                     var y = _yScale!.Scale(tick.Value);
                     <line x1="@F(_layout.PlotArea.X)" y1="@F(y)" x2="@F(_layout.PlotArea.X + _layout.PlotArea.Width)" y2="@F(y)"
-                          stroke="currentColor" opacity="0.12" stroke-width="1" stroke-dasharray="4,4" />
+                          stroke="currentColor" opacity="@GridOpacity.ToString("F2")" stroke-width="1" stroke-dasharray="4,4" />
                 }
             }
 
@@ -37,10 +38,11 @@
             {
                 <rect x="@F(bar.X)" y="@F(bar.Y)" width="@F(bar.Width)" height="@F(bar.Height)"
                       rx="@(Rounded ? $"{CornerRadius}" : "0")" fill="@bar.Color"
-                      class="arcadia-chart__bar @(AnimateOnLoad ? "arcadia-animate-bar" : "")"
-                      style="@(AnimateOnLoad ? $"animation-delay: {bar.DataIndex * 80 + bar.SeriesIndex * 40}ms;" : "")"
+                      class="arcadia-chart__bar @(AnimateOnLoad && ShouldStagger(_bars.Count) ? "arcadia-animate-bar" : "")"
+                      style="@(AnimateOnLoad && ShouldStagger(_bars.Count) ? $"animation-delay: {GetAnimationDelay(bar.DataIndex, _bars.Count, 80)}ms;" : "")cursor: @(OnPointClick.HasDelegate ? "pointer" : "default");"
                       @onmouseover="@(e => ShowTooltipForPoint(bar.SeriesName, bar.Value, e.ClientX, e.ClientY))"
-                      @onmouseout="HideTooltipAction" />
+                      @onmouseout="HideTooltipAction"
+                      @onclick="@(() => HandleBarClick(bar))" />
 
                 @if (ShowDataLabels && bar.Height > 14)
                 {
@@ -63,10 +65,10 @@
 
             <line x1="@F(_layout.PlotArea.X)" y1="@F(_layout.PlotArea.Y + _layout.PlotArea.Height)"
                   x2="@F(_layout.PlotArea.X + _layout.PlotArea.Width)" y2="@F(_layout.PlotArea.Y + _layout.PlotArea.Height)"
-                  stroke="currentColor" opacity="0.2" stroke-width="1" />
+                  stroke="currentColor" opacity="@AxisLineOpacity.ToString("F2")" stroke-width="1" />
             <line x1="@F(_layout.PlotArea.X)" y1="@F(_layout.PlotArea.Y)"
                   x2="@F(_layout.PlotArea.X)" y2="@F(_layout.PlotArea.Y + _layout.PlotArea.Height)"
-                  stroke="currentColor" opacity="0.2" stroke-width="1" />
+                  stroke="currentColor" opacity="@AxisLineOpacity.ToString("F2")" stroke-width="1" />
         </svg>
 
         @if (ShowLegend && _layout.Legend.Visible && Series.Count > 1)
@@ -94,9 +96,14 @@
             <tbody>
                 @foreach (var item in Data)
                 {
-                    <tr><td>@XField(item)</td>@foreach (var s in Series) { <td>@s.Field(item)</td> }</tr>
+                    <tr><td>@XField(item)</td>@foreach (var s in Series) { <td>@FormatSrValue(s.Field(item))</td> }</tr>
                 }
             </tbody>
         </table>
-    </div>
+        @if (RenderTooltipTemplate is not null) { @RenderTooltipTemplate }
 }
+else
+{
+    <NoDataState Message="@(NoDataMessage ?? "No data available")" Height="@Height" />
+}
+</div>

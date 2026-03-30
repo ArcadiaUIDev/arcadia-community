@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="../build/Arcadia.Theme.props" />
-</Project>
